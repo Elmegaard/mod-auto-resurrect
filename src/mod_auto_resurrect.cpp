@@ -2,6 +2,9 @@
  * Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license: https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
  */
 
+#include <map>
+#include "ObjectMgr.h"
+#include "PlayerMovementMgr.h"
 #include "ScriptMgr.h"
 #include "Player.h"
 #include "Config.h"
@@ -69,7 +72,7 @@ public:
         }
 
         player->ResurrectPlayer(1.0f);
-        player->TeleportTo(at->target_mapId, at->target_X, at->target_Y, at->target_Z, at->target_Orientation);
+        player->GetMovementMgr().TeleportTo(at->target_mapId, at->target_X, at->target_Y, at->target_Z, at->target_Orientation);
         player->SaveToDB(false, false);
 
         playerLocation[player->GetGUID().GetCounter()] = NULL;
